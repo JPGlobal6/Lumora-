@@ -1,4 +1,4 @@
-# Lumora-<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
@@ -10,6 +10,7 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -31,14 +32,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
 
     .hero-text {
       position: absolute;
       font-size: 10vw;
       font-weight: bold;
-      color: #fff;
       text-shadow: 0 0 30px rgba(255,255,255,0.4);
     }
 
@@ -57,27 +56,29 @@
 
     h2 {
       margin-bottom: 20px;
-      font-size: 2em;
     }
 
     p {
       margin: 10px 0;
-      font-size: 1.1em;
+    }
+
+    .price {
+      font-size: 2em;
+      margin-top: 10px;
+    }
+
+    .price.big {
+      font-size: 2.5em;
     }
 
     .btn {
-      background: #007BFF;
-      color: #fff;
-      padding: 15px 30px;
-      border-radius: 5px;
-      text-decoration: none;
       display: inline-block;
       margin-top: 20px;
-      transition: 0.3s;
-    }
-
-    .btn:hover {
-      background: #0056b3;
+      background: #007BFF;
+      padding: 15px 30px;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
     }
 
     .box {
@@ -86,13 +87,26 @@
       padding: 40px;
       width: 80%;
       border-radius: 15px;
-      box-shadow: 0 0 20px rgba(255,255,255,0.05);
     }
 
-    video {
-      max-width: 400px;
+    .shop {
+      background: #111;
+    }
+
+    .product-img {
+      width: 250px;
+      margin: 20px 0;
       border-radius: 10px;
+    }
+
+    .buy-btn {
       margin-top: 20px;
+      background: green;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.2em;
     }
 
     footer {
@@ -117,46 +131,37 @@
 <section>
   <h2>Die Smart Focus Lampe</h2>
   <p>Mehr Konzentration. Bessere Noten. Weniger Ablenkung.</p>
-  <a class="btn" href="#">Jetzt kaufen – 39,99€</a>
+  <h3 class="price">59,99€</h3>
+  <a class="btn" href="#buy">Jetzt kaufen</a>
 </section>
 
 <!-- FEATURES -->
 <section class="box">
   <h2>🔥 Features</h2>
   <p>🧠 Fokus-Timer (Pomodoro)</p>
-  <p>🗣️ Sprachsteuerung (Alexa, Siri, Google Assistant)</p>
   <p>📱 App-Steuerung</p>
   <p>💡 Anpassbares Licht</p>
 </section>
 
-<!-- WHY -->
-<section class="box">
-  <h2>🎯 Warum Lumora?</h2>
-  <p>✔ Mehr Fokus beim Lernen</p>
-  <p>✔ Strukturierter Tagesablauf</p>
-  <p>✔ Weniger Ablenkung</p>
-</section>
+<!-- KAUFSEITE -->
+<section id="buy" class="shop">
+  <h2>Lumora Smart Focus Lampe</h2>
 
-<!-- VIDEO -->
-<section class="box">
-  <h2>🎬 Demo-Video</h2>
-  <video controls>
-    <source src="demo.mp4" type="video/mp4">
-    Dein Browser unterstützt das Video nicht.
-  </video>
-</section>
+  <img src="IMG_6578.PNG" class="product-img">
 
-<!-- REVIEW -->
-<section class="box">
-  <h2>⭐ Kundenmeinung</h2>
-  <p>„Seit ich Lumora nutze, bin ich viel konzentrierter und schreibe bessere Noten!“</p>
+  <h3 class="price big">59,99€</h3>
+
+  <p>✔ Kostenloser Versand</p>
+  <p>✔ 30 Tage Rückgaberecht</p>
+  <p>✔ Lieferung in 2–4 Tagen</p>
+
+  <button class="buy-btn">Jetzt bezahlen</button>
 </section>
 
 <footer>
-  <p>©️ 2026 Lumora</p>
+  <p>© 2026 Lumora</p>
 </footer>
 
-<!-- SCRIPT -->
 <script>
   const text = document.getElementById("text");
   const lamp = document.getElementById("lamp");
@@ -170,11 +175,9 @@
 
     if (progress > 1) progress = 1;
 
-    // TEXT verschwindet
     text.style.opacity = 1 - progress;
     text.style.transform = "scale(" + (1 - progress * 0.5) + ")";
 
-    // LAMPE erscheint
     lamp.style.opacity = progress;
     lamp.style.transform = "scale(" + (0.5 + progress * 0.5) + ")";
   });
